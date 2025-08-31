@@ -4,6 +4,8 @@ namespace MatthiasMullie\PathConverter\Tests;
 
 use MatthiasMullie\PathConverter\NoConverter;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Converter test case.
@@ -11,12 +13,10 @@ use PHPUnit\Framework\TestCase;
 class NoConverterTest extends TestCase
 {
     /**
-     * Test Converter, provided by dataProvider.
-     *
-     * @test
-     *
-     * @dataProvider dataProvider
+     * Test NoConverter, provided by dataProvider.
      */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function convert($relative, $expected)
     {
         $converter = new NoConverter();

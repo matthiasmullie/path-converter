@@ -4,6 +4,8 @@ namespace MatthiasMullie\PathConverter\Tests;
 
 use MatthiasMullie\PathConverter\Converter;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Converter test case.
@@ -12,11 +14,9 @@ class ConverterTest extends TestCase
 {
     /**
      * Test Converter, provided by dataProvider.
-     *
-     * @test
-     *
-     * @dataProvider dataProvider
      */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function convert($relative, $from, $to, $expected)
     {
         $converter = new Converter($from, $to, '/');
